@@ -113,14 +113,3 @@ The parallel renderer runs 6 workers by default; each worker loads the rig once 
 ## Composition (`14_compose_video.py`)
 
 Frame PNGs + audio WAV → MP4 via `imageio-ffmpeg`. ffmpeg uses `-shortest` so the video is clamped to the shorter of frames vs audio.
-
-## Optional: DSD smile-replacement (`dsd_smile_replace.py` + `yolo_seg.py` + `15_build_mouth_meshes.py`)
-
-If a clinical retracted-teeth photo (`DSDHelper.jpg`) is present in the input directory:
-
-1. YOLOv5-seg (MMYOLO-trained; see THIRD_PARTY_NOTICES) detects teeth bbox in both photos
-2. Uniform-scale affine warp aligns helper teeth to source teeth
-3. Composite: warp valid pixels overlay source, source preserved elsewhere
-4. Mouth-mesh build uses the warped composite as the lips_parted teeth source
-
-Disable with `--no-dsd-helper` in `99_build_prayer_video.py`.

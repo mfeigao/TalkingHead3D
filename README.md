@@ -75,7 +75,7 @@ Currently at **v198** (Track 2 milestone). Pre-release quality:
 
 ## License
 
-[Apache 2.0](LICENSE). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for licenses of bundled dependencies (MediaPipe, wav2vec2, MobileSAM, MMYOLO-trained teeth detector, etc.).
+[Apache 2.0](LICENSE).
 
 ## Contributing
 
