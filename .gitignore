@@ -1,0 +1,79 @@
+# --- Personal / biometric media ---
+# Never commit subject photos, driving videos, or anything that could
+# identify a real person. The pipeline reads these from a user-specified
+# input directory at runtime.
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+# Allow images that are part of the docs (architecture diagrams, etc.)
+!docs/**/*.png
+!docs/**/*.jpg
+
+# --- Output artifacts ---
+output/
+*.npz
+*.ply
+*.stl
+
+# --- Models (downloaded by setup script, never committed) ---
+models/
+onnx-models/
+checkpoints/
+weights/
+*.onnx
+*.pth
+*.pt
+*.safetensors
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual environments ---
+.venv/
+.build-venv/
+venv/
+env/
+
+# --- IDEs / editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Environment / secrets ---
+.env
+.env.local
+.env.*.local
+
+# --- Misc working files ---
+*.log
+*.tmp
+*_BACKUP*
+*_backup*

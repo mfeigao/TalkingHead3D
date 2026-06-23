@@ -1,0 +1,43 @@
+# TalkingHead3D — runtime dependencies (no PyTorch)
+#
+# Inference uses onnxruntime, not PyTorch. Install with:
+#     pip install -r requirements.txt
+#
+# For ONE-TIME ONNX export of the wav2vec2 phoneme model, install
+# build-requirements.txt in a separate venv. See docs/INSTALL.md.
+
+# Core scientific
+numpy>=1.26.0
+scipy>=1.13.0
+scikit-image>=0.22.0
+
+# Mesh, render, image
+pyrender>=0.1.45
+trimesh>=4.0.0
+pillow>=10.0.0
+opencv-python>=4.10.0
+matplotlib>=3.8.0
+imageio-ffmpeg>=0.5.1
+libigl>=2.5.0  # for mesh cut operations
+
+# VTK for polygon triangulation + clip
+vtk>=9.3.0
+
+# Face landmarks (build-time; ONNX runtime path doesn't depend on this)
+mediapipe>=0.10.14
+
+# Audio
+soundfile>=0.12.1
+librosa>=0.10.0  # only used by 11_audio_viseme.py (alternate librosa driver)
+
+# ONNX inference (browser-deployable equivalent path)
+onnxruntime>=1.18.0
+# (use onnxruntime-gpu if you want CUDA acceleration; default is CPU)
+
+# Optional: TTS via OpenAI (only for 99_build_prayer_video.py end-to-end)
+openai>=1.30.0
+python-dotenv>=1.0.0
+
+# Optional: progress + http utilities
+tqdm>=4.66.0
+requests>=2.32.0

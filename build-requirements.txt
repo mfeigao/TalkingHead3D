@@ -1,0 +1,32 @@
+# TalkingHead3D — build-time dependencies for ONNX export
+#
+# Required only for the one-time export of the wav2vec2-phoneme model
+# from HuggingFace to ONNX. Runtime (.venv) does NOT need any of these.
+#
+# Install in a separate .build-venv:
+#   python -m venv .build-venv
+#   .build-venv/Scripts/activate
+#   pip install -r build-requirements.txt \
+#     --extra-index-url https://download.pytorch.org/whl/cu121
+
+# PyTorch CUDA 12.1 (works on any CUDA 12.x driver; CPU-only also fine
+# but slower for the one-time export).
+torch>=2.3.0
+torchvision>=0.18.0
+torchaudio>=2.3.0
+
+# HuggingFace export toolkit
+transformers>=4.41.0
+optimum[onnxruntime]>=1.20.0
+huggingface_hub>=0.23.0
+accelerate>=0.30.0
+
+# ONNX graph utilities
+onnx>=1.16.0
+onnxsim>=0.4.36
+
+# Numerical equivalence + audio preprocessing for validation
+numpy>=1.26.0,<2.0
+librosa>=0.10.0
+soundfile>=0.12.0
+scipy>=1.13.0
