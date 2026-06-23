@@ -45,19 +45,6 @@ models. Each is used under its own license terms.
 
 ---
 
-## Architecture references (academic, not licensable)
-
-The talking-head pipeline implements ideas from the following academic
-papers; the architecture descriptions are public knowledge, not subject to
-license terms. Implementations in this repository are independent.
-
-- Thin-plate-spline interpolation: Bookstein, F. L. (1989).
-- YOLOv5-seg architecture (referenced via MMYOLO reimplementation): Jocher et al.
-- MediaPipe FaceMesh: Kartynnik et al. (2019), Google.
-- Wav2Vec2 architecture: Baevski et al. (2020), Meta AI.
-- MobileSAM: Zhang et al. (2023).
-
----
 
 ## Optional / disabled-by-default dependencies
 
@@ -65,6 +52,3 @@ The repository contains references to the following models, which are NOT
 required for the core talking-head pipeline. If unused, no license obligation
 applies.
 
-- `dsd_smile_replace.py` and `yolo_seg.py` together use the MMYOLO-trained
-  teeth detector for the optional DSD smile-replacement feature. Disable with
-  `--no-dsd-helper` in `99_build_prayer_video.py`.
